@@ -22,7 +22,14 @@ shared skills are not installed (cloud sessions, a fresh machine):
 
 - Explain the intended change and wait for confirmation before changing application
   behaviour, public interfaces, data formats or schemas, dependencies, infrastructure or
-  deployment configuration. If the task is ambiguous, ask before changing code.
+  deployment configuration, unless the user's request already covers that change — a fix or
+  feature the user asked for is covered. If the task can be read in ways that lead to
+  materially different changes, ask before changing code; otherwise state the assumption and
+  proceed.
+- No approval is needed for steps that change no tracked file and touch no production system:
+  reading code, docs and git history; running the offline tests, linters and type checks;
+  creating a local branch; writing scratch files in `/tmp`; showing a plan or a proposed
+  diff in the reply. Do these without asking.
 - Never push, merge, deploy, restart a service or run anything against production systems
   or data unless the user asked for it in the same conversation.
 - Never read, print, copy or commit `.env` files, credentials, tokens or other secrets
@@ -33,8 +40,8 @@ shared skills are not installed (cloud sessions, a fresh machine):
 - End every task with the report described in *Final report*.
 
 General coding behaviour beyond this is not restated here. It lives in two shared skills
-that Claude Code and Codex load automatically where they are installed (source of truth:
-`~/.agents/skills/`):
+(source of truth: `~/.agents/skills/`). Where they are installed, load them before writing,
+changing or reviewing code — `python-baseline` only for Python code:
 
 * `karpathy-guidelines` — how to behave while coding: state assumptions, keep it minimal,
   make surgical changes, define verifiable success criteria.
