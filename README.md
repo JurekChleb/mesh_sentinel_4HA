@@ -2,6 +2,9 @@
 
 A local flight recorder and diagnostician for your device network.
 
+> **Status: paused.** Development stopped at version 0.1.1 (August 2026). The app is not
+> maintained; the code and docs remain available under the MIT licence.
+
 Most tools tell you a device is `unavailable`. Mesh Sentinel tells you **what
 happened, why those events belong together, and what to check first** — and it
 does it without ever touching your network.
